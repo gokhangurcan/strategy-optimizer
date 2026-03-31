@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PA-Trader Evolution Dashboard</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar card">
+        <h1>PA-Trader</h1>
+        <p class="muted">Continuous evolutionary strategy engine</p>
+
+        <form id="job-form" class="form">
+          <label>
+            <span>Symbol</span>
+            <input id="symbol" type="text" value="XAUUSD" />
+          </label>
+          <label>
+            <span>Timeframe</span>
+            <select id="timeframe">
+              <option value="5m">5m</option>
+              <option value="15m">15m</option>
+              <option value="30m" selected>30m</option>
+              <option value="1h">1h</option>
+              <option value="4h">4h</option>
+              <option value="1d">1d</option>
+            </select>
+          </label>
+          <div class="row">
+            <button type="submit" class="primary">Start</button>
+            <button type="button" id="stop-job" class="secondary">Stop</button>
+          </div>
+        </form>
+
+        <section class="panel">
+          <h2>Info</h2>
+          <div class="kv"><span>Status</span><strong id="status">idle</strong></div>
+          <div class="kv"><span>Job</span><strong id="job-id">n/a</strong></div>
+          <div class="kv"><span>Cycle</span><strong id="cycle">0</strong></div>
+          <div class="kv"><span>Generated</span><strong id="generated">0</strong></div>
+          <div class="kv"><span>Best Net % PnL</span><strong id="best-pnl">0.00%</strong></div>
+          <div class="kv"><span>Improvements</span><strong id="improvements">0</strong></div>
+          <div class="progress-meta">
+            <span id="progress-label">0%</span>
+            <span id="progress-runs">0/0</span>
+          </div>
+          <div class="progress-track"><div id="progress-bar"></div></div>
+        </section>
+
+        <section class="panel">
+          <h2>Log Stream</h2>
+          <div id="log-stream" class="log"></div>
+        </section>
+      </aside>
+
+      <main class="main">
+        <section class="card">
+          <div class="header-row">
+            <h2>Top 50 Leaderboard</h2>
+            <p id="leaderboard-meta" class="muted">Net % PnL sorted</p>
+          </div>
+          <div class="table-wrap">
+            <table id="leaderboard-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Strategy</th>
+                  <th>Family</th>
+                  <th>Template</th>
+                  <th>Source</th>
+                  <th>Net % PnL</th>
+                  <th>Trades</th>
+                  <th>PF</th>
+                  <th>Win %</th>
+                  <th>DD %</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboard-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="header-row">
+            <h2 id="detail-title">Select a strategy</h2>
+            <p id="detail-subtitle" class="muted">Chart + execution detail</p>
+          </div>
+
+          <div class="tabs">
+            <button type="button" class="tab active" data-tab="chart">Chart</button>
+            <button type="button" class="tab" data-tab="execution">Execution</button>
+          </div>
+
+          <div id="tab-chart" class="tab-content active">
+            <canvas id="chart" width="1100" height="420"></canvas>
+          </div>
+
+          <div id="tab-execution" class="tab-content">
+            <div class="detail-grid">
+              <section>
+                <h3>Rules</h3>
+                <pre id="rules"></pre>
+              </section>
+              <section>
+                <h3>Params</h3>
+                <pre id="params"></pre>
+              </section>
+              <section>
+                <h3>Metrics</h3>
+                <pre id="metrics"></pre>
+              </section>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Trade</th>
+                    <th>Side</th>
+                    <th>Entry</th>
+                    <th>Exit</th>
+                    <th>Net PnL</th>
+                    <th>Return %</th>
+                    <th>Reason</th>
+                  </tr>
+                </thead>
+                <tbody id="trades"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

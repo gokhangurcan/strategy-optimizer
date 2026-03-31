@@ -1,0 +1,9 @@
+walkforward:
+  train_bars: 3000
+  test_bars: 600
+  step_bars: 300
+  folds: 8
+
+strategy_generation:
+  max_candidates: 150
+

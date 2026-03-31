@@ -1,0 +1,100 @@
+data:
+  source_path: data/ohlcv.csv
+  source_type: csv
+  symbol: BTCUSDT
+  timeframe: 1h
+  timezone: UTC
+  train_ratio: 0.7
+
+features:
+  indicators: []
+  events: []
+  timestamp_column: timestamp
+
+strategy_generation:
+  families:
+    - trend_continuation
+    - breakout
+  max_candidates: 100
+  random_state: 42
+  exploration_ratio: 0.30
+  mutation_ratio: 0.35
+  crossover_ratio: 0.20
+  novelty_ratio: 0.15
+  major_mutation_probability: 0.35
+  structural_crossover_probability: 0.35
+  novelty_template_hop_share: 0.18
+  novelty_family_hop_share: 0.08
+  novelty_edge_resample_share: 0.08
+  novelty_random_injection_share: 0.06
+
+backtest:
+  fees: 0.0004
+  slippage_bps: 2.0
+  leverage: 1.0
+  position_sizing: fixed_fractional
+  initial_capital: 10000.0
+
+scoring:
+  min_trade_count: 80
+  min_profit_factor: 1.1
+  max_drawdown: 0.25
+  min_sample_quality: 0.25
+  min_positive_segment_ratio: 0.45
+  min_expectancy: 0.0
+  min_regime_robustness: 0.35
+  min_parameter_stability: 0.35
+  min_oos_performance: -0.10
+  enforce_oos_performance: true
+  failed_filter_penalty_floor: 0.08
+  score_contrast_gamma: 1.15
+  selection_max_per_family: 3
+  selection_max_per_template: 2
+  leaderboard_min_final_score: 0.05
+  leaderboard_min_trades: 3
+  leaderboard_min_profit_factor: 1.10
+  leaderboard_min_sample_quality: 0.25
+  leaderboard_min_expectancy: 0.0
+  leaderboard_min_pass_ratio: 0.25
+  leaderboard_min_consistency_score: 0.12
+  leaderboard_semantic_max_per_group: 1
+  leaderboard_semantic_distance_threshold: 0.02
+  leaderboard_max_per_template: 5
+  leaderboard_max_per_family: 15
+  weights:
+    profitability: 0.30
+    risk: 0.25
+    consistency: 0.20
+    robustness: 0.15
+    sample_quality: 0.10
+
+walkforward:
+  train_bars: 2000
+  test_bars: 500
+  step_bars: 250
+  folds: 5
+
+storage:
+  root_dir: artifacts/results
+  file_format: jsonl
+
+experiments:
+  root_dir: artifacts/experiments
+  runs_dir: artifacts/experiments/runs
+  reports_dir: artifacts/experiments/reports
+  checkpoints_dir: artifacts/experiments/checkpoints
+
+cache:
+  root_dir: artifacts/cache
+  feature_cache_dir: artifacts/cache/features
+  backtest_cache_dir: artifacts/cache/backtest
+  regime_cache_dir: artifacts/cache/regime
+
+logging:
+  level: INFO
+  log_to_console: true
+  log_to_file: true
+  log_dir: artifacts/logs
+  file_name: strategy_optimizer.log
+  max_bytes: 5000000
+  backup_count: 3

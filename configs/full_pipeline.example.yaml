@@ -1,0 +1,67 @@
+data:
+  source_path: data/ohlcv.csv
+  source_type: csv
+  symbol: BTCUSDT
+  timeframe: 1h
+  timezone: UTC
+
+features:
+  indicators:
+    - ema
+    - rsi
+    - atr
+    - bollinger
+    - macd
+  events:
+    - swings
+    - structure
+    - bias
+    - fvg
+    - liquidity
+  timestamp_column: timestamp
+
+strategy_generation:
+  families:
+    - trend_continuation
+    - trend_pullback
+    - breakout_expansion
+    - mean_reversion
+  max_candidates: 80
+  random_state: 42
+
+backtest:
+  fees: 0.0004
+  slippage_bps: 2.0
+  leverage: 1.0
+  position_sizing: fixed_fractional
+  initial_capital: 10000.0
+
+scoring:
+  min_trade_count: 50
+  min_profit_factor: 1.05
+  max_drawdown: 0.30
+  weights:
+    profitability: 0.30
+    risk: 0.25
+    consistency: 0.20
+    robustness: 0.15
+    sample_quality: 0.10
+
+walkforward:
+  train_bars: 2000
+  test_bars: 500
+  step_bars: 250
+  folds: 5
+
+storage:
+  root_dir: artifacts/results
+  file_format: jsonl
+
+logging:
+  level: INFO
+  log_to_console: true
+  log_to_file: true
+  log_dir: artifacts/logs
+  file_name: strategy_optimizer.log
+  max_bytes: 5000000
+  backup_count: 3
